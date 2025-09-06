@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Grid Generator</Text>
+    <Description>Advanced Grid Line Generator with Input Parameters</Description>
+    <Assembly>C:\Users\eak\Desktop\revitProject\bin\Debug\RevitStructureTools.dll</Assembly>
+    <AddInId>12345678-1234-1234-1234-123456789012</AddInId>
+    <FullClassName>RevitStructureTools.Commands.AdvancedGridCommand</FullClassName>
+    <VendorId>StructureTools</VendorId>
+    <VendorDescription>Revit Structure Tools by EAK</VendorDescription>
+  </AddIn>
+</RevitAddIns>

@@ -1,0 +1,6 @@
+C:\Users\eak\Desktop\revitProject\obj\Debug\RevitStructureTools.csproj.AssemblyReference.cache
+C:\Users\eak\Desktop\revitProject\obj\Debug\RevitStructureTools.csproj.CoreCompileInputs.cache
+C:\Users\eak\Desktop\revitProject\bin\Debug\RevitStructureTools.dll
+C:\Users\eak\Desktop\revitProject\bin\Debug\RevitStructureTools.pdb
+C:\Users\eak\Desktop\revitProject\obj\Debug\RevitStructureTools.dll
+C:\Users\eak\Desktop\revitProject\obj\Debug\RevitStructureTools.pdb

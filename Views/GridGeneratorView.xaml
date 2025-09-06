@@ -1,0 +1,142 @@
+<Window x:Class="RevitStructureTools.Views.GridGeneratorView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="เครื่องมือสร้างกริดไลน์" 
+        Height="500" 
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#FF2E86AB" Padding="15">
+            <TextBlock Text="เครื่องมือสร้างกริดไลน์อัตโนมัติ" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Foreground="White" 
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                
+                <!-- ข้อมูลพื้นฐาน -->
+                <GroupBox Header="ข้อมูลพื้นฐาน" Margin="0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <Label Grid.Row="0" Grid.Column="0" Content="จุดเริ่มต้น X (เมตร):"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" 
+                                 Text="{Binding GridData.StartX, StringFormat=F2}"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Content="จุดเริ่มต้น Y (เมตร):"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" 
+                                 Text="{Binding GridData.StartY, StringFormat=F2}"/>
+                    </Grid>
+                </GroupBox>
+
+                <!-- กริดไลน์แนวตั้ง -->
+                <GroupBox Header="กริดไลน์แนวตั้ง (1, 2, 3, ...)" Margin="0,10">
+                    <StackPanel>
+                        <Label Content="ระยะห่างระหว่างกริดไลน์แนวตั้ง (เมตร):"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <Label Content="1-2:" Width="40"/>
+                            <TextBox Text="{Binding GridData.VerticalDistances[0], StringFormat=F2}" Width="80" Margin="5,0"/>
+                            <Label Content="2-3:" Width="40"/>
+                            <TextBox Text="{Binding GridData.VerticalDistances[1], StringFormat=F2}" Width="80" Margin="5,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <Label Content="3-4:" Width="40"/>
+                            <TextBox Text="{Binding GridData.VerticalDistances[2], StringFormat=F2}" Width="80" Margin="5,0"/>
+                            <Label Content="4-5:" Width="40"/>
+                            <TextBox Text="{Binding GridData.VerticalDistances[3], StringFormat=F2}" Width="80" Margin="5,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- กริดไลน์แนวนอน -->
+                <GroupBox Header="กริดไลน์แนวนอน (A, B, C, ...)" Margin="0,10">
+                    <StackPanel>
+                        <Label Content="ระยะห่างระหว่างกริดไลน์แนวนอน (เมตร):"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <Label Content="A-B:" Width="40"/>
+                            <TextBox Text="{Binding GridData.HorizontalDistances[0], StringFormat=F2}" Width="80" Margin="5,0"/>
+                            <Label Content="B-C:" Width="40"/>
+                            <TextBox Text="{Binding GridData.HorizontalDistances[1], StringFormat=F2}" Width="80" Margin="5,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <Label Content="C-D:" Width="40"/>
+                            <TextBox Text="{Binding GridData.HorizontalDistances[2], StringFormat=F2}" Width="80" Margin="5,0"/>
+                            <Label Content="D-E:" Width="40"/>
+                            <TextBox Text="{Binding GridData.HorizontalDistances[3], StringFormat=F2}" Width="80" Margin="5,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <Label Content="E-F:" Width="40"/>
+                            <TextBox Text="{Binding GridData.HorizontalDistances[4], StringFormat=F2}" Width="80" Margin="5,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="#FFF0F0F0" Padding="10">
+            <TextBlock Text="{Binding StatusMessage}" 
+                       FontSize="11" 
+                       Foreground="#FF666666"/>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Margin="10,5">
+            <Button Content="สร้างกริดแนวตั้ง" 
+                    Command="{Binding GenerateVerticalGridsCommand}"
+                    IsEnabled="{Binding CanExecute}"
+                    Background="#FF4CAF50" 
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="5"/>
+            
+            <Button Content="สร้างกริดแนวนอน" 
+                    Command="{Binding GenerateHorizontalGridsCommand}"
+                    IsEnabled="{Binding CanExecute}"
+                    Background="#FF2196F3" 
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="5"/>
+            
+            <Button Content="สร้างทั้งหมด" 
+                    Command="{Binding GenerateAllGridsCommand}"
+                    IsEnabled="{Binding CanExecute}"
+                    Background="#FFFF9800" 
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="5"/>
+            
+            <Button Content="ปิด" 
+                    Click="Close_Click"
+                    Background="#FF9E9E9E" 
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="5"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
