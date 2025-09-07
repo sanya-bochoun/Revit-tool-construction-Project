@@ -30,22 +30,16 @@ namespace RevitStructureTools.Commands
                 }
 
                 // Show input dialog for grid parameters
-                var inputDialog = new TaskDialog("Grid Generator - Input Parameters");
-                inputDialog.MainContent = "Enter grid line parameters:";
-                inputDialog.CommonButtons = TaskDialogCommonButtons.Cancel;
-                
-                // Add input fields
-                inputDialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "Enter Parameters", "Enter grid distances and settings");
+                var inputDialog = new GridInputDialog();
+                var inputResult = inputDialog.ShowDialog();
 
-                var inputResult = inputDialog.Show();
-
-                if (inputResult == TaskDialogResult.Cancel)
+                if (inputResult != true)
                 {
                     return Result.Cancelled;
                 }
 
                 // Get user input for grid parameters
-                var gridData = GetGridParametersFromUser();
+                var gridData = inputDialog.GridData;
                 if (gridData == null)
                 {
                     return Result.Cancelled;
@@ -91,8 +85,13 @@ namespace RevitStructureTools.Commands
                         var allGrids = new List<ElementId>();
                         allGrids.AddRange(verticalGrids);
                         allGrids.AddRange(horizontalGrids);
+                        
+                        // Create aligned dimensions
+                        var dimensions = gridService.CreateAllAlignedDimensions(gridData);
+                        
+                        // Center view on all elements (grids and dimensions)
                         gridService.CenterViewOnGrids(allGrids);
-                        TaskDialog.Show("Success", $"Created {verticalGrids.Count} vertical and {horizontalGrids.Count} horizontal grid lines successfully and centered view");
+                        TaskDialog.Show("Success", $"Created {verticalGrids.Count} vertical and {horizontalGrids.Count} horizontal grid lines with {dimensions.Count} aligned dimensions successfully and centered view");
                         break;
                 }
 
@@ -105,17 +104,5 @@ namespace RevitStructureTools.Commands
             }
         }
 
-        private Models.GridData GetGridParametersFromUser()
-        {
-            var inputDialog = new GridInputDialog();
-            var result = inputDialog.ShowDialog();
-            
-            if (result == true)
-            {
-                return inputDialog.GridData;
-            }
-            
-            return null;
-        }
     }
 }
